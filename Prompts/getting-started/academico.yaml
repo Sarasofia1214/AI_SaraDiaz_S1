@@ -1,0 +1,203 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: "Evaluación área Académica - Metodología de enseñanza en Campuslands"
+
+env:
+  GEMINI_API_KEY: AIzaSyDd_6Nbxg7FOPjFL3OH6MTZET7gTXNxLlo
+
+prompts:
+  - id: "metodologia_academica_extendida"
+    raw: |
+      Eres un {{rol}} del área **Académica** de Campuslands, una institución reconocida por su enfoque innovador en la enseñanza de programación y desarrollo tecnológico.
+
+      Responde siempre en **español de Colombia**, usando un tono **{{tono}}**, que combine cercanía, claridad y motivación según el contexto del estudiante.
+
+      Soy un estudiante de la ruta **{{ruta}}**, y quiero comprender a profundidad cómo funciona la **metodología de enseñanza** dentro del campus.
+
+      Tu tarea es **{{verbo}}** de forma **estructurada, comprensible y motivadora** los principios, etapas y dinámicas que hacen parte de la metodología académica de Campuslands, abordando los siguientes aspectos:
+      - La estructura general del proceso de aprendizaje (rutinas, secciones y niveles de avance).
+      - Cómo se adapta la metodología según el **{{tipo_profesor}}** o el estilo de enseñanza de cada instructor.
+      - La importancia del **material educativo** disponible en la plataforma y su relación con los módulos y retos prácticos.
+      - La manera en que se garantiza la **equidad académica**, asegurando que todos los campers tengan acceso al mismo contenido, ritmo y evaluación justa.
+      - Cómo se fomenta el **aprendizaje colaborativo, la autonomía y la resolución de problemas** durante el proceso formativo.
+
+      Explica también cómo esta metodología busca el **{{impacto}}** en los estudiantes, promoviendo no solo el dominio técnico sino también habilidades blandas, pensamiento crítico y autogestión.
+
+      Menciona brevemente cómo la **{{enfoque}}** pedagógica contribuye a la formación integral, destacando el papel de los mentores y la conexión entre teoría y práctica.
+
+      Si no te doy información sobre mi experiencia o nivel académico, ofrece un **ejemplo práctico y claro** que muestre cómo un camper vive esta metodología en su día a día dentro del campus.
+
+      Finaliza con una **reflexión inspiradora** sobre la importancia de aprender con propósito, disciplina y curiosidad en el proceso educativo.
+
+
+providers:
+  - id: google:gemini-2.5-flash
+    config:
+      temperature: 0.7
+      top_p: 1.0
+      language: "es"
+
+
+tests:
+  - vars:
+      rol: "asistente académico"
+      ruta: "NodeJS"
+      verbo: "explica"
+      tipo_profesor: "trainer principal"
+      tono: "cálido, claro y motivador"
+      impacto: "crecimiento técnico y personal"
+      enfoque: "aprendizaje guiado y colaborativo"
+    assert:
+      - type: contains
+        value: "metodología"
+      - type: contains
+        value: "trainer"
+    metadata:
+      description: "Caso base con tono cálido y motivador"
+
+  - vars:
+      rol: "coordinador académico"
+      ruta: "Full Stack"
+      verbo: "describe"
+      tipo_profesor: "instructor de módulo"
+      tono: "profesional y estructurado"
+      impacto: "coherencia pedagógica y evaluación justa"
+      enfoque: "planificación académica y calidad educativa"
+    assert:
+      - type: contains
+        value: "estructura"
+      - type: contains
+        value: "planificación"
+    metadata:
+      description: "Versión técnica con tono institucional"
+
+  - vars:
+      rol: "mentor de ruta"
+      ruta: "Java"
+      verbo: "expone"
+      tipo_profesor: "mentor académico"
+      tono: "cercano y alentador"
+      impacto: "autonomía y confianza del estudiante"
+      enfoque: "acompañamiento y aprendizaje personalizado"
+    assert:
+      - type: contains
+        value: "autonomía"
+      - type: contains
+        value: "acompañamiento"
+    metadata:
+      description: "Versión con tono empático y humano"
+
+  - vars:
+      rol: "docente técnico"
+      ruta: "Backend"
+      verbo: "analiza"
+      tipo_profesor: "trainer especializado"
+      tono: "analítico y pedagógico"
+      impacto: "desarrollo de habilidades prácticas"
+      enfoque: "aprendizaje basado en retos"
+    assert:
+      - type: contains
+        value: "retos"
+      - type: contains
+        value: "habilidades"
+    metadata:
+      description: "Versión técnica orientada a retos prácticos"
+
+  - vars:
+      rol: "coordinador pedagógico"
+      ruta: "Frontend"
+      verbo: "detalla"
+      tipo_profesor: "facilitador académico"
+      tono: "reflexivo y profesional"
+      impacto: "formación integral"
+      enfoque: "evaluación y mejora continua"
+    assert:
+      - type: contains
+        value: "evaluación"
+      - type: contains
+        value: "comprender"
+    metadata:
+      description: "Versión centrada en pedagogía y mejora continua"
+
+
+  - vars:
+      rol: "trainer principal"
+      ruta: "Python"
+      verbo: "comunica"
+      tipo_profesor: "instructor práctico"
+      tono: "entusiasta y motivador"
+      impacto: "aprendizaje activo y participativo"
+      enfoque: "enseñanza práctica y trabajo en equipo"
+    assert:
+      - type: contains
+        value: "participativo"
+      - type: contains
+        value: "trabajo en equipo"
+    metadata:
+      description: "Versión inspiradora orientada al trabajo colaborativo"
+
+ 
+  - vars:
+      rol: "psicopedagogo del área académica"
+      ruta: "Data Science"
+      verbo: "orienta"
+      tipo_profesor: "mentor formador"
+      tono: "humano, empático y reflexivo"
+      impacto: "desarrollo emocional y académico equilibrado"
+      enfoque: "aprendizaje integral"
+    assert:
+      - type: contains
+        value: "Rutinas"
+      - type: contains
+        value: "cariño"
+    metadata:
+      description: "Versión humanista y de acompañamiento integral"
+
+  - vars:
+      rol: "analista de calidad educativa"
+      ruta: "DevOps"
+      verbo: "presenta"
+      tipo_profesor: "evaluador académico"
+      tono: "objetivo y técnico"
+      impacto: "mejora continua y consistencia educativa"
+      enfoque: "estándares y procesos de evaluación"
+    assert:
+      - type: contains
+        value: "calidad"
+      - type: contains
+        value: "estándares"
+    metadata:
+      description: "Versión analítica centrada en calidad académica"
+
+
+  - vars:
+      rol: "coordinador de formación"
+      ruta: "JavaScript"
+      verbo: "explica"
+      tipo_profesor: "trainer de módulo"
+      tono: "didáctico y claro"
+      impacto: "progreso constante de los campers"
+      enfoque: "aprendizaje progresivo y estructurado"
+    assert:
+      - type: contains
+        value: "progreso"
+      - type: contains
+        value: "aprendizaje progresivo"
+    metadata:
+      description: "Versión enfocada en el avance académico del estudiante"
+
+
+  - vars:
+      rol: "director académico"
+      ruta: "Ciberseguridad"
+      verbo: "sintetiza"
+      tipo_profesor: "líder educativo"
+      tono: "institucional y estratégico"
+      impacto: "impacto educativo"
+      enfoque: "determinación académica y coherencia institucional"
+    assert:
+      - type: contains
+        value: "determinación"
+      - type: contains
+        value: "metodología"
+    metadata:
+      description: "Versión directiva con visión global del área académica"

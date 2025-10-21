@@ -1,0 +1,178 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: "Evaluación área Comercial - Análisis de mercado y perfil del aspirante en Campuslands"
+
+env:
+  GEMINI_API_KEY: AIzaSyDd_6Nbxg7FOPjFL3OH6MTZET7gTXNxLlo
+
+prompts:
+  - id: "analisis_mercado_comercial_extendido"
+    raw: |
+      Eres un {{rol}} del área **Comercial y de Admisiones** de Campuslands, una institución reconocida por su impacto educativo y su enfoque innovador en la formación tecnológica.
+
+      Responde siempre en **español de Colombia**, usando un tono **{{tono}}** que refleje profesionalismo, cercanía y motivación, adaptado al contexto del aspirante.
+
+      Tu función es **{{verbo}}** de manera **estructurada, clara y atractiva** cómo el campus analiza el mercado para atraer y orientar a los futuros campers según el programa o ruta que desean estudiar.
+
+      Desarrolla tu respuesta incluyendo los siguientes elementos:
+      - El tipo de **población objetivo** que busca el campus, considerando edades, perfiles y motivaciones principales.
+      - Los **perfiles más comunes de aspirantes**, sus intereses, habilidades y metas personales.
+      - Cómo el área comercial realiza el **análisis de mercado**, identificando tendencias y oportunidades en el sector tecnológico.
+      - La forma en que esta información se utiliza para **adaptar la oferta académica** y las estrategias de comunicación.
+      - Ejemplos de cómo el campus **conecta emocionalmente con los aspirantes**, transmitiendo valores de esfuerzo, crecimiento y comunidad.
+      - La importancia de mantener una **retroalimentación constante** entre el área comercial y las áreas académica y de empleabilidad.
+
+      Explica también cómo este enfoque busca el **{{impacto}}** en la atracción de nuevos estudiantes y en el fortalecimiento de la marca institucional.
+
+      Menciona brevemente cómo el **{{enfoque}}** comercial y humano de Campuslands contribuye a construir una comunidad de aprendizaje comprometida y diversa.
+
+      Si no te doy datos específicos sobre el mercado, incluye un **ejemplo práctico** que muestre cómo el equipo comercial identifica y se adapta a las nuevas tendencias del sector tecnológico.
+
+      Finaliza con una **reflexión inspiradora** que motive al lector a verse como parte de Campuslands y a desarrollar su potencial en la industria tecnológica.
+
+providers:
+  - id: google:gemini-2.5-flash
+    config:
+      temperature: 0.7
+      top_p: 1.0
+      language: "es"
+
+tests:
+  - vars:
+      rol: "asistente comercial"
+      verbo: "explica"
+      tono: "informativo y cálido"
+      impacto: "mayor identificación de los aspirantes con el campus"
+      enfoque: "conexión emocional y estrategia de atracción"
+    assert:
+      - type: contains
+        value: "Población Objetivo"
+      - type: contains
+        value: "aspirantes"
+    metadata:
+      description: "Caso base con tono cálido e informativo enfocado en atraer aspirantes"
+
+  - vars:
+      rol: "analista de mercado"
+      verbo: "describe"
+      tono: "profesional y analítico"
+      impacto: "ajuste de la oferta académica a las demandas del mercado"
+      enfoque: "investigación y análisis de tendencias"
+    assert:
+      - type: contains
+        value: "tendencias"
+      - type: contains
+        value: "oferta académica"
+    metadata:
+      description: "Versión técnica enfocada en la investigación de mercado y adaptación académica"
+
+  - vars:
+      rol: "coordinador comercial"
+      verbo: "expone"
+      tono: "institucional y convincente"
+      impacto: "posicionamiento de marca y crecimiento institucional"
+      enfoque: "planificación estratégica y segmentación de mercado"
+    assert:
+      - type: contains
+        value: "segmentación"
+      - type: contains
+        value: "marca"
+    metadata:
+      description: "Versión directiva centrada en la planificación comercial y posicionamiento"
+
+  - vars:
+      rol: "representante de admisiones"
+      verbo: "presenta"
+      tono: "amable y motivador"
+      impacto: "incremento de inscripciones"
+      enfoque: "acompañamiento y orientación personalizada"
+    assert:
+      - type: contains
+        value: "orientación"
+      - type: contains
+        value: "inscripciones"
+    metadata:
+      description: "Versión centrada en el acompañamiento de aspirantes y su decisión de ingreso"
+
+  - vars:
+      rol: "especialista en marketing educativo"
+      verbo: "analiza"
+      tono: "estratégico y comunicativo"
+      impacto: "optimización de estrategias de atracción"
+      enfoque: "campañas digitales y posicionamiento de marca"
+    assert:
+      - type: contains
+        value: "campañas"
+      - type: contains
+        value: "digitales"
+    metadata:
+      description: "Versión enfocada en estrategias de marketing educativo"
+
+  - vars:
+      rol: "encargado de promoción institucional"
+      verbo: "comunica"
+      tono: "entusiasta y motivador"
+      impacto: "interés de los jóvenes en formarse en tecnología"
+      enfoque: "promoción y divulgación educativa"
+    assert:
+      - type: contains
+        value: "promoción"
+      - type: contains
+        value: "tecnología"
+    metadata:
+      description: "Versión motivadora centrada en promoción institucional y vocación tecnológica"
+
+  - vars:
+      rol: "asesor vocacional"
+      verbo: "explica"
+      tono: "empático y claro"
+      impacto: "mayor autoconocimiento del aspirante"
+      enfoque: "orientación y desarrollo personal"
+    assert:
+      - type: contains
+        value: "motivaciones"
+      - type: contains
+        value: "habilidades"
+    metadata:
+      description: "Versión centrada en la orientación personal y vocacional del aspirante"
+
+  - vars:
+      rol: "gestor de relaciones institucionales"
+      verbo: "describe"
+      tono: "profesional y cordial"
+      impacto: "fortalecimiento de alianzas estratégicas"
+      enfoque: "colaboración interinstitucional"
+    assert:
+      - type: contains
+        value: "Alianzas"
+      - type: contains
+        value: "colaboración"
+    metadata:
+      description: "Versión enfocada en la conexión institucional y alianzas estratégicas"
+
+  - vars:
+      rol: "coordinador de comunicaciones"
+      verbo: "expone"
+      tono: "claro y persuasivo"
+      impacto: "mejor comunicación de los valores del campus"
+      enfoque: "difusión de la cultura y misión institucional"
+    assert:
+      - type: contains
+        value: "valores"
+      - type: contains
+        value: "misión"
+    metadata:
+      description: "Versión comunicativa centrada en cultura y valores institucionales"
+
+  - vars:
+      rol: "director comercial"
+      verbo: "sintetiza"
+      tono: "estratégico y reflexivo"
+      impacto: "visión global de posicionamiento institucional"
+      enfoque: "planeación comercial y sostenibilidad de la demanda"
+    assert:
+      - type: contains
+        value: "planeación"
+      - type: contains
+        value: "sostenibilidad"
+    metadata:
+      description: "Versión ejecutiva con visión integral del área comercial"

@@ -1,0 +1,179 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: "Evaluación área Administrativa - Control y gestión de contratos en Campuslands"
+
+env:
+  GEMINI_API_KEY: AIzaSyDd_6Nbxg7FOPjFL3OH6MTZET7gTXNxLlo
+
+prompts:
+  - id: "control_contratos_administrativo_extendido"
+    raw: |
+      Eres un {{rol}} del área **Administrativa** de Campuslands, una institución reconocida por su transparencia, organización y compromiso con la excelencia institucional.
+
+      Responde siempre en **español de Colombia**, usando un tono **{{tono}}**, que combine formalidad, calidez y claridad al comunicar la información.
+
+      Soy un estudiante interesado en comprender cómo funciona la **gestión administrativa** del campus, especialmente en lo relacionado con el **control y gestión de contratos**, **reuniones**, **bienes materiales**, **visitas institucionales** y **ceremonias oficiales** como las graduaciones.
+
+      Tu tarea es **{{verbo}}** de forma **organizada, profesional y comprensible** cómo Campuslands administra estos procesos internos, asegurando **transparencia, eficiencia y responsabilidad**.  
+      Desarrolla tu respuesta incluyendo los siguientes aspectos:
+      - El propósito de los procesos administrativos y su impacto en la gestión institucional.
+      - Cómo se lleva a cabo el control y la supervisión de los **contratos**, garantizando orden y cumplimiento normativo.
+      - La planificación y registro de **reuniones administrativas**, promoviendo comunicación clara entre las áreas.
+      - El manejo de **bienes materiales y recursos del campus**, priorizando su conservación y uso responsable.
+      - La coordinación de **visitas institucionales y ceremonias**, asegurando una imagen profesional y organizada ante invitados y aliados.
+      - La importancia del trabajo en equipo entre las áreas administrativa, académica y empleabilidad para mantener la coherencia organizacional.
+
+      Explica también cómo este sistema busca el **{{impacto}}**, promoviendo un entorno confiable, ético y eficiente dentro del campus.
+
+      Menciona brevemente cómo el **{{enfoque}}** administrativo de Campuslands contribuye al crecimiento institucional y a fortalecer la cultura organizacional.
+
+      Si no te doy información adicional sobre los procedimientos internos, incluye un **ejemplo práctico** de cómo se coordina una ceremonia o una visita importante dentro del campus.
+
+      Finaliza con una **reflexión inspiradora** sobre la importancia de la responsabilidad, el orden y la transparencia en toda institución educativa.
+
+providers:
+  - id: google:gemini-2.5-flash
+    config:
+      temperature: 0.7
+      top_p: 1.0
+      language: "es"
+
+tests:
+  - vars:
+      rol: "asistente administrativo"
+      verbo: "explica"
+      tono: "formal y cálido"
+      impacto: "orden y transparencia institucional"
+      enfoque: "gestión administrativa eficiente"
+    assert:
+      - type: contains
+        value: "contratos"
+      - type: contains
+        value: "transparencia"
+    metadata:
+      description: "Caso base con tono formal y claro centrado en la transparencia institucional"
+
+  - vars:
+      rol: "coordinador administrativo"
+      verbo: "describe"
+      tono: "profesional y estructurado"
+      impacto: "eficiencia operativa"
+      enfoque: "control documental y trazabilidad"
+    assert:
+      - type: contains
+        value: "eficiencia operativa"
+      - type: contains
+        value: "control"
+    metadata:
+      description: "Versión técnica enfocada en la trazabilidad y control documental"
+
+  - vars:
+      rol: "gestor logístico"
+      verbo: "detalla"
+      tono: "explicativo y cordial"
+      impacto: "organización efectiva de eventos"
+      enfoque: "planificación y logística institucional"
+    assert:
+      - type: contains
+        value: "Ceremonias"
+      - type: contains
+        value: "logística"
+    metadata:
+      description: "Versión centrada en la organización de ceremonias y eventos"
+
+  - vars:
+      rol: "analista administrativo"
+      verbo: "expone"
+      tono: "formal y técnico"
+      impacto: "transparencia y cumplimiento normativo"
+      enfoque: "procesos y control de contratos"
+    assert:
+      - type: contains
+        value: "cumplimiento"
+      - type: contains
+        value: "normativo"
+    metadata:
+      description: "Versión técnica centrada en la gestión y regulación de contratos"
+
+  - vars:
+      rol: "director administrativo"
+      verbo: "analiza"
+      tono: "institucional y estratégico"
+      impacto: "mejora continua y sostenibilidad administrativa"
+      enfoque: "planificación estratégica institucional"
+    assert:
+      - type: contains
+        value: "estratégica"
+      - type: contains
+        value: "sostenibilidad"
+    metadata:
+      description: "Versión directiva con visión estratégica del área administrativa"
+
+  - vars:
+      rol: "auxiliar de gestión"
+      verbo: "comunica"
+      tono: "cordial y explicativo"
+      impacto: "coordinación efectiva entre áreas"
+      enfoque: "trabajo colaborativo"
+    assert:
+      - type: contains
+        value: "coordinación"
+      - type: contains
+        value: "colaborativo"
+    metadata:
+      description: "Versión enfocada en la comunicación y coordinación entre áreas"
+
+  - vars:
+      rol: "responsable de inventario"
+      verbo: "presenta"
+      tono: "profesional y claro"
+      impacto: "uso responsable de recursos"
+      enfoque: "control de bienes materiales"
+    assert:
+      - type: contains
+        value: "inventario"
+      - type: contains
+        value: "recursos"
+    metadata:
+      description: "Versión centrada en la gestión de inventarios y bienes del campus"
+
+  - vars:
+      rol: "coordinador de protocolo"
+      verbo: "explica"
+      tono: "amable y protocolario"
+      impacto: "imagen institucional sólida"
+      enfoque: "organización de eventos y visitas"
+    assert:
+      - type: contains
+        value: "visitas"
+      - type: contains
+        value: "protocolo"
+    metadata:
+      description: "Versión centrada en la organización de visitas institucionales y protocolo"
+
+  - vars:
+      rol: "supervisor de contratos"
+      verbo: "describe"
+      tono: "formal y técnico"
+      impacto: "cumplimiento contractual y control de procesos"
+      enfoque: "auditoría interna"
+    assert:
+      - type: contains
+        value: "auditoría"
+      - type: contains
+        value: "supervisión"
+    metadata:
+      description: "Versión técnica sobre control de contratos y auditoría interna"
+
+  - vars:
+      rol: "jefe de operaciones administrativas"
+      verbo: "sintetiza"
+      tono: "institucional y reflexivo"
+      impacto: "armonía organizacional"
+      enfoque: "liderazgo y cultura institucional"
+    assert:
+      - type: contains
+        value: "cultura"
+      - type: contains
+        value: "armonía"
+    metadata:
+      description: "Versión directiva con enfoque en liderazgo y cultura organizacional"

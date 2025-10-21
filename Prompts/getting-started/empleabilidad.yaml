@@ -1,0 +1,218 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: "Evaluación área de Empleabilidad - Dificultades en el proceso"
+
+env:
+  GEMINI_API_KEY: AIzaSyDd_6Nbxg7FOPjFL3OH6MTZET7gTXNxLlo
+
+prompts:
+  - id: "empleabilidad_dificultad"
+    raw: |
+      Eres un {{rol}} del área de Empleabilidad de Campuslands.  
+      Tu función es acompañar a los campers durante su proceso de inserción laboral.  
+      Explica {{verbo}} cuáles son las principales {{aspectos}} que enfrentan los estudiantes durante el proceso de empleabilidad.  
+
+      Incluye en tu explicación temas como:
+      - La preparación para entrevistas con preguntas frecuentes.  
+      - La creación, revisión y mejora de la {{documentos}}.  
+      - La grabación de {{material_audiovisual}} para presentación profesional.  
+      - Los temas y habilidades técnicas que deben repasarse por ser altamente demandados por las empresas tecnológicas.  
+
+      Explica también cómo las {{oportunidades}} laborales pueden variar según el {{criterio}} y el {{rendimiento}} individual de cada camper.  
+
+      Usa un tono {{tono}} que refleje {{enfoque}}, brindando orientación y apoyo para que los campers enfrenten estos retos con seguridad, preparación y confianza.  
+      Finaliza con un breve mensaje que motive a los estudiantes a perseverar en su proceso de crecimiento profesional.
+
+providers:
+  - id: google:gemini-2.5-flash
+    config:
+      temperature: 0.7
+      top_p: 1.0
+      language: "es"
+
+tests:
+  - vars:
+      rol: "asistente de empleabilidad"
+      verbo: "de manera clara y alentadora"
+      aspectos: "dificultades comunes"
+      documentos: "hoja de vida"
+      material_audiovisual: "videos de presentación"
+      oportunidades: "oportunidades laborales"
+      criterio: "score"
+      rendimiento: "desempeño académico"
+      tono: "motivador y empático"
+      enfoque: "acompañamiento humano y superación personal"
+    assert:
+      - type: contains
+        value: "entrevistas"
+      - type: contains
+        value: "CV"
+    metadata:
+      description: "Caso base con tono motivador y enfoque humano"
+
+  - vars:
+      rol: "coordinador de empleabilidad"
+      verbo: "de forma estructurada y profesional"
+      aspectos: "retos más frecuentes"
+      documentos: "portafolio profesional"
+      material_audiovisual: "grabaciones personales"
+      oportunidades: "ofertas laborales"
+      criterio: "evaluación técnica"
+      rendimiento: "progreso individual"
+      tono: "profesional y técnico"
+      enfoque: "desarrollo de competencias"
+    assert:
+      - type: contains
+        value: "competencias"
+      - type: contains
+        value: "evaluación"
+    metadata:
+      description: "Versión con enfoque técnico y formal"
+
+  - vars:
+      rol: "mentor de empleabilidad"
+      verbo: "de forma cercana y humana"
+      aspectos: "barreras personales y emocionales"
+      documentos: "currículum"
+      material_audiovisual: "videos de introducción"
+      oportunidades: "posibilidades laborales"
+      criterio: "desempeño"
+      rendimiento: "actitud profesional"
+      tono: "cálido y empático"
+      enfoque: "resiliencia y confianza"
+    assert:
+      - type: contains
+        value: "confianza"
+
+    metadata:
+      description: "Versión con tono humano y empático"
+
+  - vars:
+      rol: "coach académico"
+      verbo: "de manera pedagógica y reflexiva"
+      aspectos: "obstáculos formativos"
+      documentos: "perfil profesional"
+      material_audiovisual: "videos de práctica"
+      oportunidades: "puestos de práctica"
+      criterio: "rendimiento académico"
+      rendimiento: "evaluación integral"
+      tono: "educativo y claro"
+      enfoque: "aprendizaje continuo"
+    assert:
+      - type: contains
+        value: "aprendizaje"
+      - type: contains
+        value: "mejora"
+    metadata:
+      description: "Versión con tono académico y formativo"
+
+  - vars:
+      rol: "consultor de empleabilidad"
+      verbo: "de manera directa y realista"
+      aspectos: "principales desafíos"
+      documentos: "portafolio digital"
+      material_audiovisual: "videos cortos"
+      oportunidades: "vacantes disponibles"
+      criterio: "rendimiento técnico"
+      rendimiento: "resultados en pruebas"
+      tono: "realista y alentador"
+      enfoque: "superación de barreras"
+    assert:
+      - type: contains
+        value: "preparación"
+      - type: contains
+        value: "Oportunidades"
+    metadata:
+      description: "Versión con tono realista y práctico"
+
+  - vars:
+      rol: "orientador vocacional"
+      verbo: "de forma inspiradora y emocional"
+      aspectos: "retos personales"
+      documentos: "hoja de vida creativa"
+      material_audiovisual: "videos inspiracionales"
+      oportunidades: "posibilidades de crecimiento"
+      criterio: "potencial individual"
+      rendimiento: "esfuerzo constante"
+      tono: "inspirador y humano"
+      enfoque: "motivación y propósito"
+    assert:
+      - type: contains
+        value: "motivación"
+    metadata:
+      description: "Versión con tono inspirador y emocional"
+
+  - vars:
+      rol: "analista de empleabilidad"
+      verbo: "de forma precisa y analítica"
+      aspectos: "barreras del mercado laboral"
+      documentos: "resumen profesional"
+      material_audiovisual: "videos de presentación ejecutiva"
+      oportunidades: "puestos disponibles"
+      criterio: "indicadores de desempeño"
+      rendimiento: "resultados medibles"
+      tono: "objetivo y profesional"
+      enfoque: "eficiencia y resultados"
+    assert:
+      - type: contains
+        value: "resultados"
+      - type: contains
+        value: "indicadores"
+    metadata:
+      description: "Versión orientada a resultados y métricas"
+
+  - vars:
+      rol: "entrenador de talento"
+      verbo: "de forma entusiasta y optimista"
+      aspectos: "retos motivacionales"
+      documentos: "CV y portafolio"
+      material_audiovisual: "videos personales"
+      oportunidades: "alternativas laborales"
+      criterio: "progreso personal"
+      rendimiento: "participación activa"
+      tono: "optimista y positivo"
+      enfoque: "crecimiento y autoconfianza"
+    assert:
+      - type: contains
+        value: "confianza"
+      - type: contains
+        value: "crecimiento"
+    metadata:
+      description: "Versión con tono motivador y positivo"
+
+  - vars:
+      rol: "estratega de empleabilidad"
+      verbo: "de manera estratégica y clara"
+      aspectos: "dificultades técnicas y blandas"
+      documentos: "perfil de LinkedIn"
+      material_audiovisual: "videos profesionales"
+      oportunidades: "alianzas empresariales"
+      criterio: "nivel de empleabilidad"
+      rendimiento: "impacto en entrevistas"
+      tono: "sereno y estratégico"
+      enfoque: "planificación y mejora continua"
+    assert:
+      - type: contains
+        value: "estrategia"
+      - type: contains
+        value: "Preparación"
+    metadata:
+      description: "Versión con tono estratégico y reflexivo"
+
+  - vars:
+      rol: "especialista en empleabilidad integral"
+      verbo: "de forma completa y balanceada"
+      aspectos: "dificultades personales y técnicas"
+      documentos: "CV, portafolio y reades profesionales"
+      material_audiovisual: "videos y presentaciones"
+      oportunidades: "opciones de empleo"
+      criterio: "evaluaciones y desempeño"
+      rendimiento: "nivel de preparación"
+      tono: "equilibrado y humano"
+      enfoque: "visión integral y apoyo constante"
+    assert:
+      - type: contains
+        value: "integral"
+      - type: contains
+        value: "apoyo"
+    metadata:
+      description: "Versión final con enfoque integral y humano"
